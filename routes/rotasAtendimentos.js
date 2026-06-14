@@ -16,6 +16,31 @@ const controllerAtendimentos =
 const cache =
     require('../middleware/cache');
 
+    /**
+ * @swagger
+ * /atendimentos:
+ *   post:
+ *     summary: Cadastrar atendimento
+ *     tags: [Atendimentos]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               data_hora:
+ *                 type: string
+ *               motivo:
+ *                 type: string
+ *               pet_id:
+ *                 type: integer
+ *     responses:
+ *       201:
+ *         description: Atendimento cadastrado
+ */
 router.post(
     '/',
     autenticacao,

@@ -23,11 +23,61 @@ router.post('/teste-post', function (req, res) {
 
 });
 
+/**
+ * @swagger
+ * /usuarios:
+ *   post:
+ *     summary: Cadastrar usuário
+ *     tags: [Usuários]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               nome:
+ *                 type: string
+ *               usuario:
+ *                 type: string
+ *               senha:
+ *                 type: string
+ *               perfil:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: Usuário cadastrado com sucesso
+ *       400:
+ *         description: Dados inválidos
+ */
 router.post(
     '/cadastro',
     controllerUsuarios.cadastro
 );
 
+/**
+ * @swagger
+ * /usuarios/login:
+ *   post:
+ *     summary: Login do usuário
+ *     tags: [Usuários]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               usuario:
+ *                 type: string
+ *               senha:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Login realizado com sucesso
+ *       401:
+ *         description: Usuário ou senha inválidos
+ */
 router.post(
     '/login',
     controllerUsuarios.login
