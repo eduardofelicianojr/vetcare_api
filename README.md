@@ -105,11 +105,15 @@ npm start
 # Estrutura do Projeto
 
 ```txt
+bin/
 controller/
+docs/
 middleware/
 model/
+public/
 routes/
 swagger/
+views/
 ```
 
 ---
